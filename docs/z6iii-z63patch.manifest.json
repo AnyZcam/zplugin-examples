@@ -1,0 +1,633 @@
+{
+  "artifact": {
+    "filename": "z6iii-z63patch.zplugin",
+    "bytes": 671228,
+    "sha256": "7b3a5dc99bc6090696c43c8c7b6457d640ffcf858e4b8072adaece5855564624",
+    "kind": "forward ZPLUGIN v6",
+    "generated_utc": "2026-12-07T12:21:03Z"
+  },
+  "license": {
+    "spdx": "AGPL-3.0-only",
+    "derived_from": "https://github.com/RdWing/z63patch",
+    "additional_component_licenses": "GPL-3.0-only (components adapted from XinmiaoZhao/NikonFirmwarePatch per upstream NOTICE.md, combined under GPL-3.0/AGPL-3.0 section 13)",
+    "cc_by_nc_sa_compatible": false,
+    "distribution_note": "AGPL-3.0-derived artifact. MUST NOT be relicensed or distributed under CC BY-NC-SA 4.0 (e.g. a CC BY-NC-SA examples repo); must carry an AGPL-3.0 notice and corresponding source obligations."
+  },
+  "safety_warning": {
+    "upstream_status": "Emulator-only, DO_NOT_FLASH",
+    "upstream_caveat_verbatim": "Nothing this patcher makes has been installed on a real camera. Its output is marked DO_NOT_FLASH and is named so that the camera won't pick it up. If a patched firmware fails to start, there is no known way to recover the camera without Nikon service.",
+    "conversion_scope": "Offline ZPLUGIN v6 format conversion and verification only \u2014 NOT a live-apply endorsement."
+  },
+  "target": {
+    "vendor": "Nikon",
+    "model": "Z6III",
+    "stock_firmware": "C 2.01",
+    "stock_component": "eg2010_0201i0.bi",
+    "firmware_field_u32": 131073,
+    "firmware_field_hex": "0x00020001",
+    "region": "nor-eg",
+    "region_id": 1,
+    "nor_base_hex": "0x00160000",
+    "nor_unit_bytes": 131072,
+    "region_bytes": 88830365
+  },
+  "generation": {
+    "upstream": {
+      "repository": "https://github.com/RdWing/z63patch",
+      "head_commit": "a9a5c1eae5505d683328362c68f82bf718238efa",
+      "release_tag": "v0.1.0-c201",
+      "release_tag_commit": "c753707ea80940915c3de7db7ba9af619f983459",
+      "tag_signature_verified": true,
+      "release_hashes_signature_verified": true,
+      "signing_key_identity": "19214916+RdWing@users.noreply.github.com",
+      "signing_key_fingerprint": "SHA256:6y4PYobuXsvVWN6oxEEkMLFOSGvj35gLPAMcvoZuFbM",
+      "recipe": "arm-time-all",
+      "gate_stage": "s7-all",
+      "builder": "tools/build_arm_time.py",
+      "feature_groups": [
+        "marker",
+        "menu",
+        "indicators",
+        "prores",
+        "h265",
+        "nraw",
+        "desqueeze",
+        "log",
+        "viewassist",
+        "open_gate"
+      ],
+      "install_table_records": 273
+    },
+    "compiler_and_reproducibility": {
+      "upstream_reference_compiler": "Apple clang 21.0.0 (clang-2100.3.34.2)",
+      "upstream_pinned_main_sha256": "34f6e79ff23f198c03086dbed752fbb472a0f1fb7a1c5038e52bca90284927a4",
+      "upstream_pinned_build_id": "c47581af6496ec66",
+      "upstream_pinned_header_crc32": "3435f2da",
+      "actual_build_compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+      "actual_build_host": "macOS 26.5.2 (Build 25F84), Xcode 26.6 (17F113)",
+      "actual_built_main_sha256": "7e17723dbd725f56d8bb646ba1371a2ebb29ff9897c0277947136f2b0f636410",
+      "actual_built_build_id": "a5761ccd0e51d8e6",
+      "actual_built_header_crc32": "fd5f745a",
+      "pinned_release_hash_match": false,
+      "edits_total": 26,
+      "edits_bit_identical_to_pinned": 23,
+      "edits_differing_from_pinned": [
+        {
+          "address": "0x401a0000",
+          "eg_offset_hex": "0x40000",
+          "bytes": 18816,
+          "purpose": "arm-time gate core (S7-ALL)",
+          "pinned_after_sha256": "75ccd3bffe76436867babc5eaeb59d99c0b104c6449708fa25880d8a8d050a15",
+          "built_after_sha256": "d369dbd71e647847df1a8797c25bf6fb4a75f2c80ad4dbc69f0228371b8a4997"
+        },
+        {
+          "address": "0x401fff00",
+          "eg_offset_hex": "0x9ff00",
+          "bytes": 64,
+          "purpose": "arm-time patch header",
+          "pinned_after_sha256": "750e97777e3a578efcf289a3bc595823d41b856f0000c4f6b8fd9af613e46f45",
+          "built_after_sha256": "f93b841bd2afcfdeffaa53458a1b121958a81da9ae8287178d5cc18980cc47ff"
+        },
+        {
+          "address": "0x40194f00",
+          "eg_offset_hex": "0x34f00",
+          "bytes": 112,
+          "purpose": "arm-time guard v2 (copied text W3)",
+          "pinned_after_sha256": "6bb1442e82be25082b9ea1d4797ca9d98921f9c423bdbb9b61f46e0b957fbd97",
+          "built_after_sha256": "6d57d91e0643907e4e7e100a51633a8a5c93ee60970b8332e2f8601d5196399a"
+        }
+      ],
+      "local_linux_clang_attempts": [
+        "Ubuntu clang 18.1.3 -> rejected by verify_gate (open_gate.g10_replan stack bound 272 > 256)",
+        "LLVM 19.1.1 -> rejected by verify_gate (open_gate.g10_replan stack bound 272 > 256)"
+      ],
+      "reproducibility_note": "Upstream docs/using-the-patcher.md states only Apple clang 21.0.0 (clang-2100.3.34.2) reproduces the pinned RELEASE-HASHES.txt build. Under clang-2100.1.1.101, 23/26 flashed edits (all 10 feature groups, .text.z63card, all assets/clones, 273-record install table, and entry hook) are bit-identical; only gate.c (0x401a0000, identical 18816 B layout/symbols) differs in minor codegen, updating build_id in guard (0x40194f00) and Z63GATE1 header (0x401fff00). Full independent safety verifier z63patch/verify_gate.py(pinned=False) PASSED."
+    },
+    "companion_arm_file": {
+      "card_root_filename": "Z63ARM.BIN",
+      "bytes": 64,
+      "role": "Runtime arming trigger required on card root (A:\\Z63ARM.BIN); without it, patched firmware runs stock.",
+      "matched_to_this_zplugin": {
+        "build_id": "a5761ccd0e51d8e6",
+        "sha256": "04504da074d1b7f86b633bc2373dceca42731bbf5d3c5f08d8df6db73a63e2a6"
+      },
+      "upstream_pinned_v010_c201": {
+        "build_id": "c47581af6496ec66",
+        "sha256": "5909208bc9057eb9dce6315999b19b8fdab4b1288bdedf9c6b1f2a1a8bfbd174",
+        "matches_release_hashes_txt": true,
+        "warning": "tools/make_arm_file.py emits the pinned build_id (c47581af6496ec66) which does NOT match this clang-2100.1.1.101 build's build_id (a5761ccd0e51d8e6)."
+      }
+    },
+    "source_package": {
+      "filename": "Z6_3_0201.bin",
+      "bytes": 117641453,
+      "sha256": "2369c01dcc194c1b9517e91ad2ee8bab8ff03cf52635473404ce8553b59ce131",
+      "matches_upstream_release_hashes_txt": true
+    },
+    "normalization": "Decrypt Z6_3_0201.bin component eg2010_0201i0.bi (88,830,367 B, sha256 d78e4d03...) and strip its 2-byte big-endian CRC-16 trailer (0x2e7f) to obtain the 88,830,365-byte installed MAIN payload (sha256 236bbd87...).",
+    "packer": {
+      "project": "sappOS-z9-zflashcore",
+      "source_commit": "66a5982e220c0df4d59f15fcd4b12386b77d8f16",
+      "program": "host/mksappatch.py",
+      "sha256": "9bbba2a12a3a1ca94cc3a84c6a181c17ce361add728d9e8884111436dff2dba8",
+      "vendor": "Nikon",
+      "model": "z6iii",
+      "region": "nor-eg",
+      "fw_version": "0x00020001",
+      "vendor_pkg_sha256": "2369c01dcc194c1b9517e91ad2ee8bab8ff03cf52635473404ce8553b59ce131",
+      "wire_spec": "docs/SAPLUGIN-SCHEMA.md",
+      "wire_spec_sha256": "fd589023f75e0880635bf18a3f0632fbee71beeeaa90a864b5f377e6061ff39d"
+    }
+  },
+  "vendor_container_layout": {
+    "eg_member_index": 2,
+    "non_eg_members_untouched": true,
+    "members": [
+      {
+        "index": 0,
+        "name": "ex2010_0200a0.bi",
+        "member_bytes_including_crc16": 524290,
+        "content_bytes_excluding_crc16": 524288,
+        "member_crc16_be": "a2b3",
+        "sha256_including_crc16": "41149887a9d47f82d67694e7bfaa86bb40c9f3a48709ee988904e6558921ee56",
+        "content_changed": false
+      },
+      {
+        "index": 1,
+        "name": "_tpj01_0210.bin",
+        "member_bytes_including_crc16": 57346,
+        "content_bytes_excluding_crc16": 57344,
+        "member_crc16_be": "8f0d",
+        "sha256_including_crc16": "689f80feb0d271d73ac719e0c5872cfc0dac643097e528b6a1b156d4c55efe1a",
+        "content_changed": false
+      },
+      {
+        "index": 2,
+        "name": "eg2010_0201i0.bi",
+        "member_bytes_including_crc16": 88830367,
+        "content_bytes_excluding_crc16": 88830365,
+        "member_crc16_be": "2e7f",
+        "sha256_including_crc16": "d78e4d0358f550d9f3a3a9da3a8beee314a3b90de8bcc13117e029f7821cf252",
+        "content_changed": true
+      },
+      {
+        "index": 3,
+        "name": "vr2010_010000.bi",
+        "member_bytes_including_crc16": 838664,
+        "content_bytes_excluding_crc16": 838662,
+        "member_crc16_be": "a976",
+        "sha256_including_crc16": "98bbe43f8d19875f114ce05417d5f3447bf75d4ac5009027dd00bc4dcb709f56",
+        "content_changed": false
+      },
+      {
+        "index": 4,
+        "name": "li2010_0201i0.bi",
+        "member_bytes_including_crc16": 27389954,
+        "content_bytes_excluding_crc16": 27389952,
+        "member_crc16_be": "325c",
+        "sha256_including_crc16": "46256bb91ceb890f6c0e2d302610749662470d4362d1785429ce1f57d2b70321",
+        "content_changed": false
+      }
+    ]
+  },
+  "zplugin_layout": {
+    "magic_hex": "5a504c5547494e00",
+    "version": 6,
+    "byte_order": "little",
+    "header_bytes": 256,
+    "record_bytes": 32,
+    "member_count": 1,
+    "members": [
+      {
+        "file_offset": 0,
+        "file_bytes": 671228,
+        "region": "nor-eg",
+        "region_id": 1,
+        "region_bytes": 88830365,
+        "record_offset_origin": "installed EG byte zero (VA 0x40160000 / NOR 0x00160000)",
+        "record_encoding": "<IIQQII",
+        "record_crc": "IEEE CRC-32",
+        "vendor_package_sha256": "2369c01dcc194c1b9517e91ad2ee8bab8ff03cf52635473404ce8553b59ce131",
+        "original_region_sha256": "236bbd874e0942fd91fb54a99af456f4ebcc0fd966af930753c43efd1839fe87",
+        "result_region_sha256": "7e17723dbd725f56d8bb646ba1371a2ebb29ff9897c0277947136f2b0f636410",
+        "body_sha256": "235fb9a4b1724920df9c6b61bbfca3e4af9cab16ac42cf14326e2856b05acf31",
+        "sections": [
+          {
+            "name": "header",
+            "offset": 0,
+            "bytes": 256
+          },
+          {
+            "name": "record table",
+            "offset": 256,
+            "bytes": 518336,
+            "record_count": 16198,
+            "bytes_per_record": 32
+          },
+          {
+            "name": "replacement literals",
+            "offset": 518592,
+            "bytes": 152636
+          }
+        ]
+      }
+    ]
+  },
+  "upstream_flashed_regions": [
+    {
+      "address": "0x40194f00",
+      "eg_offset": 216832,
+      "eg_offset_hex": "0x34f00",
+      "physical_nor_hex": "0x00194f00",
+      "bytes": 112,
+      "purpose": "arm-time guard v2 (copied text W3)",
+      "before_sha256": "b5fdab78d8947eacc864bfeecb4d2100780e5afe1cd8efafb124887913ac49fa",
+      "after_sha256": "6d57d91e0643907e4e7e100a51633a8a5c93ee60970b8332e2f8601d5196399a"
+    },
+    {
+      "address": "0x401a0000",
+      "eg_offset": 262144,
+      "eg_offset_hex": "0x40000",
+      "physical_nor_hex": "0x001a0000",
+      "bytes": 18816,
+      "purpose": "arm-time gate core (S7-ALL)",
+      "before_sha256": "c858b21ce4b78945461aee9c8afc83c58d75f20f0971d70b4407538abb3f8af6",
+      "after_sha256": "d369dbd71e647847df1a8797c25bf6fb4a75f2c80ad4dbc69f0228371b8a4997"
+    },
+    {
+      "address": "0x401a5000",
+      "eg_offset": 282624,
+      "eg_offset_hex": "0x45000",
+      "physical_nor_hex": "0x001a5000",
+      "bytes": 3512,
+      "purpose": "arm-time gate core, card-detect arming section (S7-ALL)",
+      "before_sha256": "72d436ddf9c564fe793067d86b89a9d34f47cb353cec62022bafd2a328137a4c",
+      "after_sha256": "7e69c7191de70077b84c80e3994b3e8465230ae73ff30d3e124f4f946f15dd7e"
+    },
+    {
+      "address": "0x401a6000",
+      "eg_offset": 286720,
+      "eg_offset_hex": "0x46000",
+      "physical_nor_hex": "0x001a6000",
+      "bytes": 12296,
+      "purpose": "arm-time group 2 menu asset",
+      "before_sha256": "93512be99e0a46e3f6afb266a07bbc448c2883f0268d0acba0559c82a28c2d2a",
+      "after_sha256": "39939824cefdd1ebc52414c2f94521a6148e965938557847a26cb8a91b92e683"
+    },
+    {
+      "address": "0x401ac000",
+      "eg_offset": 311296,
+      "eg_offset_hex": "0x4c000",
+      "physical_nor_hex": "0x001ac000",
+      "bytes": 15311,
+      "purpose": "arm-time group 3 indicators derived asset (z63patch.gate_icons:gate_g3_block)",
+      "before_sha256": "e8d77631704e17ed0a449270ec8dc69068438669b22c249aed304b07cf2dab60",
+      "after_sha256": "c1499432ff52ebee8b6c223b3a2b5f37c6c83c0e2575257c24681300a872bb01"
+    },
+    {
+      "address": "0x401b4000",
+      "eg_offset": 344064,
+      "eg_offset_hex": "0x54000",
+      "physical_nor_hex": "0x001b4000",
+      "bytes": 5376,
+      "purpose": "arm-time group 8 log asset",
+      "before_sha256": "e5de309f5ef2a62e799302c8b6349e5eadc39be00983b349a4298a20ae21b4d5",
+      "after_sha256": "aae1a5ae0549666bef8668a204cc33ad8263e91391ac930c92eff7812dcf7c18"
+    },
+    {
+      "address": "0x401b5500",
+      "eg_offset": 349440,
+      "eg_offset_hex": "0x55500",
+      "physical_nor_hex": "0x001b5500",
+      "bytes": 2248,
+      "purpose": "arm-time group 8 log derived asset (z63patch.gate_icons:gate_g8_log_icons)",
+      "before_sha256": "f8fed6523296f9aef29a2f4fdde6b60b0e1adc7affaa4e722969cd4d135df659",
+      "after_sha256": "c7a1aa893cb0861afbd820d9b3ec980a07dfc717bb52087420703fc82c695c1f"
+    },
+    {
+      "address": "0x401b6000",
+      "eg_offset": 352256,
+      "eg_offset_hex": "0x56000",
+      "physical_nor_hex": "0x001b6000",
+      "bytes": 115,
+      "purpose": "arm-time group 1 marker code",
+      "before_sha256": "23cd67852af04fd6885d2763266f2765b5e03c6ae3a5c1c6c95f7e03e10ec10d",
+      "after_sha256": "1370ba800feee355250e9890411c03b93a4c8646e48cd22ce3a1941423b0e8d2"
+    },
+    {
+      "address": "0x401b7000",
+      "eg_offset": 356352,
+      "eg_offset_hex": "0x57000",
+      "physical_nor_hex": "0x001b7000",
+      "bytes": 10572,
+      "purpose": "arm-time group 2 menu code",
+      "before_sha256": "be35bb78eeb425caf3d31d785032bbf9a8c52ebe77bba0d8ca5173d33911cf60",
+      "after_sha256": "e11d02996a1f8ac6e2f4e66bcfcd07b3601b2817c5614e6853982a6d77ac95b4"
+    },
+    {
+      "address": "0x401bc000",
+      "eg_offset": 376832,
+      "eg_offset_hex": "0x5c000",
+      "physical_nor_hex": "0x001bc000",
+      "bytes": 7864,
+      "purpose": "arm-time group 3 indicators code",
+      "before_sha256": "cb2af3e43705028ebe1cec681d46ccf6a3457f3e4a82a08385b16b30f73cffea",
+      "after_sha256": "c8ca48e4902b77ce885a4634aeb29815c69a0525fcbace74c69146076952d159"
+    },
+    {
+      "address": "0x401bf000",
+      "eg_offset": 389120,
+      "eg_offset_hex": "0x5f000",
+      "physical_nor_hex": "0x001bf000",
+      "bytes": 7712,
+      "purpose": "arm-time group 4 prores code",
+      "before_sha256": "cd4e828d389b457661353cce7a52ae400921215c31122f90434b7a3dfcf63a0a",
+      "after_sha256": "ff9739c59ad341610472ed1eaa9f22955ef7eb740ea70d4d8b551e4f4322b3d0"
+    },
+    {
+      "address": "0x401c5000",
+      "eg_offset": 413696,
+      "eg_offset_hex": "0x65000",
+      "physical_nor_hex": "0x001c5000",
+      "bytes": 4229,
+      "purpose": "arm-time group 5 h265 code",
+      "before_sha256": "5b0afd0f4d8a478c38e3877cc42058e70f90fafc2ddb1adab357f10d7095c692",
+      "after_sha256": "3d2f17336acfcb66605e8665b8b84ecec32ede39e0984974b9d84e28bfc9def2"
+    },
+    {
+      "address": "0x401c7000",
+      "eg_offset": 421888,
+      "eg_offset_hex": "0x67000",
+      "physical_nor_hex": "0x001c7000",
+      "bytes": 8747,
+      "purpose": "arm-time group 6 nraw code",
+      "before_sha256": "fbdd3b0998080d469883317d761adbbaedce7ddb6339550329955220e747a063",
+      "after_sha256": "eb457047e56069c93d2c21ad5ad7e9d38a612a80d7deed4b6a54e50fcabacb95"
+    },
+    {
+      "address": "0x401cb000",
+      "eg_offset": 438272,
+      "eg_offset_hex": "0x6b000",
+      "physical_nor_hex": "0x001cb000",
+      "bytes": 11328,
+      "purpose": "arm-time group 7 desqueeze code",
+      "before_sha256": "75959df39edf96805287f7d6802aa2e048b05f3c5cb729c8999f0e26ea190e1d",
+      "after_sha256": "7a895fc782dda93afa3bf499ab64b67964ceeb78a36b27c72a82d19d84167242"
+    },
+    {
+      "address": "0x401d0000",
+      "eg_offset": 458752,
+      "eg_offset_hex": "0x70000",
+      "physical_nor_hex": "0x001d0000",
+      "bytes": 9328,
+      "purpose": "arm-time group 8 log code",
+      "before_sha256": "4b52ef4a9a90538cb545f697c0770c857a6b7e9baf5c39a89d3f69e35373e465",
+      "after_sha256": "afe2f508f5b4a90a7e91929348261c19745c66b508b1ae3dd7d77c5e9e8cc1fe"
+    },
+    {
+      "address": "0x401d6000",
+      "eg_offset": 483328,
+      "eg_offset_hex": "0x76000",
+      "physical_nor_hex": "0x001d6000",
+      "bytes": 1824,
+      "purpose": "arm-time group 8 log clone m1 of 0x4111cd60..0x4111d480",
+      "before_sha256": "d68334e72457a9eefb367b20fe21b635debd92b6f131fb7f8776652021fd5e6c",
+      "after_sha256": "f2aa12514046f7104ce6bfd705f46f766e13fb6e5a7d4a2a0d4719919a902340"
+    },
+    {
+      "address": "0x401d6800",
+      "eg_offset": 485376,
+      "eg_offset_hex": "0x76800",
+      "physical_nor_hex": "0x001d6800",
+      "bytes": 2356,
+      "purpose": "arm-time group 8 log clone m2 of 0x4111d618..0x4111df4c",
+      "before_sha256": "a16b1eecc0aa9b4b6e5ace4a0a8b950fef6aec186118c2ca3e1b4a543adde6f1",
+      "after_sha256": "35a3358bda6753fef823365d44707e7b8263f452b975e64638774d134445fe45"
+    },
+    {
+      "address": "0x401d8000",
+      "eg_offset": 491520,
+      "eg_offset_hex": "0x78000",
+      "physical_nor_hex": "0x001d8000",
+      "bytes": 7108,
+      "purpose": "arm-time group 9 viewassist code",
+      "before_sha256": "2386a73fa50538b80014d8ebcecea7ba18cca3e78d8345ec3759c1bd2c5aa705",
+      "after_sha256": "891aba934429bfcfd501e38102a591a24f8d2fa692d036719c945e79296522ff"
+    },
+    {
+      "address": "0x401db000",
+      "eg_offset": 503808,
+      "eg_offset_hex": "0x7b000",
+      "physical_nor_hex": "0x001db000",
+      "bytes": 768,
+      "purpose": "arm-time group 9 viewassist asset",
+      "before_sha256": "ef115a0e0c15cdc41958ca46b5b14b456115f4baec5e3ca68599d2a8f435e3b8",
+      "after_sha256": "97b8ee488232373e0f157bfe189d05cd3aeca6c1545e8300c4d6505c1893495c"
+    },
+    {
+      "address": "0x401dc000",
+      "eg_offset": 507904,
+      "eg_offset_hex": "0x7c000",
+      "physical_nor_hex": "0x001dc000",
+      "bytes": 42928,
+      "purpose": "arm-time group 10 open_gate code",
+      "before_sha256": "f73bd0a67fec08e13568a6605ef248452628ae82327b414d6c86f9f5afef12a5",
+      "after_sha256": "9ed5577f0d48983a08f36bceaf7c5bdde1cb5c721f7ee03c0a7cf5c75e017ddb"
+    },
+    {
+      "address": "0x401f1000",
+      "eg_offset": 593920,
+      "eg_offset_hex": "0x91000",
+      "physical_nor_hex": "0x001f1000",
+      "bytes": 150,
+      "purpose": "arm-time group 10 open_gate asset",
+      "before_sha256": "1d83518b897b14e2943990eff655838246cc0207a7c95a5f3dfccc2e395f8bbf",
+      "after_sha256": "d265f44266ceb5075c8245be816cc52e8196e8b77117cbf168a4f57d0e3a501f"
+    },
+    {
+      "address": "0x401f1100",
+      "eg_offset": 594176,
+      "eg_offset_hex": "0x91100",
+      "physical_nor_hex": "0x001f1100",
+      "bytes": 92,
+      "purpose": "arm-time group 10 open_gate asset",
+      "before_sha256": "62b14867e4e79d50673d2f7474335229f54c478f56d2a910235e1953c6d29206",
+      "after_sha256": "4a3b11d9284a1e36cff10331f9c16452d9492bf672249a1547eefa181ae80ef0"
+    },
+    {
+      "address": "0x401f4000",
+      "eg_offset": 606208,
+      "eg_offset_hex": "0x94000",
+      "physical_nor_hex": "0x001f4000",
+      "bytes": 220,
+      "purpose": "arm-time group 10 open_gate derived asset (z63patch.gate_groups.open_gate_imenu:imenu_tables)",
+      "before_sha256": "ac9ab7fef49ac432f1e4b9b43d3df89ca06dd53c244676fa5d47a8725dcc5eb9",
+      "after_sha256": "64dfafcc4e4b3d1d59bdfb19c580768520092599714427cc1d060a5b3c3c8bf9"
+    },
+    {
+      "address": "0x401f6000",
+      "eg_offset": 614400,
+      "eg_offset_hex": "0x96000",
+      "physical_nor_hex": "0x001f6000",
+      "bytes": 10920,
+      "purpose": "arm-time install table (273 records)",
+      "before_sha256": "bb469889e155041c3699b214aa7b3a461f624570349bf81d5577dc2adb473dc9",
+      "after_sha256": "3dc533c8af03e296ecea57327def3949f06b27a3cfa40a99cb2593fbea06be88"
+    },
+    {
+      "address": "0x401fff00",
+      "eg_offset": 655104,
+      "eg_offset_hex": "0x9ff00",
+      "physical_nor_hex": "0x001fff00",
+      "bytes": 64,
+      "purpose": "arm-time patch header",
+      "before_sha256": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b",
+      "after_sha256": "f93b841bd2afcfdeffaa53458a1b121958a81da9ae8287178d5cc18980cc47ff"
+    },
+    {
+      "address": "0x4032768c",
+      "eg_offset": 1865356,
+      "eg_offset_hex": "0x1c768c",
+      "physical_nor_hex": "0x0032768c",
+      "bytes": 4,
+      "purpose": "arm-time entry hook: card-poll call -> guard",
+      "before_sha256": "028075eb192563570eed2dac01bb102f25b3dd597cdce79b3c93bd0079bf5c39",
+      "after_sha256": "d24b4b1d41c31afa8878599646b0980a1d3a8cde96f49b47d1d5438e4f909ae3"
+    }
+  ],
+  "change_counts": {
+    "upstream_declared_regions": 26,
+    "upstream_declared_region_bytes": 184000,
+    "total_installed_bytes_changed": 152636,
+    "maximal_unequal_byte_runs": 16198,
+    "source_equal_literal_bytes": 0,
+    "adjacent_record_pairs": 0,
+    "physical_units_changed": 5
+  },
+  "physical_nor": {
+    "unit_bytes": 131072,
+    "installed_eg_chip_start_hex": "0x00160000",
+    "installed_eg_chip_end_exclusive_hex": "0x0561719d",
+    "installed_eg_unit_span_inclusive": [
+      11,
+      688
+    ],
+    "mapping": "physical unit = 11 + floor(EG-relative offset / 131072)",
+    "protected_boot_units_inclusive": [
+      0,
+      10
+    ],
+    "protected_boot_bytes_changed": 0,
+    "unit_11_bytes_changed": 0,
+    "changed_physical_units": [
+      12,
+      13,
+      14,
+      15,
+      25
+    ],
+    "changed_physical_unit_count": 5,
+    "total_bytes_in_changed_units": 655360,
+    "records_crossing_unit_boundaries": [
+      {
+        "eg_offset": 393215,
+        "length": 3,
+        "first_physical_unit": 13,
+        "last_physical_unit": 14
+      },
+      {
+        "eg_offset": 524283,
+        "length": 10,
+        "first_physical_unit": 14,
+        "last_physical_unit": 15
+      }
+    ],
+    "per_changed_unit": [
+      {
+        "physical_unit": 12,
+        "chip_offset_hex": "0x00180000",
+        "eg_offset_hex": "0x00020000",
+        "va_start_hex": "0x40180000",
+        "changed_bytes": 100,
+        "record_fragments": 11,
+        "stock_sha256": "e40f3ae73ac67a4c3eb1707c2703a6313617e032657d5e4adb682ad87ac2abd9",
+        "result_sha256": "25e8d619449dd3d745f53cea3473f08ad5b5b560c724391fa68932ae22f2c995"
+      },
+      {
+        "physical_unit": 13,
+        "chip_offset_hex": "0x001a0000",
+        "eg_offset_hex": "0x00040000",
+        "va_start_hex": "0x401a0000",
+        "changed_bytes": 65015,
+        "record_fragments": 6322,
+        "stock_sha256": "fa43239bcee7b97ca62f007cc68487560a39e19f74f3dde7486db3f98df8e471",
+        "result_sha256": "f4292a746e7d9066694da77a4512f7933e00420ab366502e372245ba78c68b59"
+      },
+      {
+        "physical_unit": 14,
+        "chip_offset_hex": "0x001c0000",
+        "eg_offset_hex": "0x00060000",
+        "va_start_hex": "0x401c0000",
+        "changed_bytes": 58592,
+        "record_fragments": 5776,
+        "stock_sha256": "fa43239bcee7b97ca62f007cc68487560a39e19f74f3dde7486db3f98df8e471",
+        "result_sha256": "74494d10aa313169205090f8da3bf959545cc3599a2afa08da36cd14b0ae1a85"
+      },
+      {
+        "physical_unit": 15,
+        "chip_offset_hex": "0x001e0000",
+        "eg_offset_hex": "0x00080000",
+        "va_start_hex": "0x401e0000",
+        "changed_bytes": 28925,
+        "record_fragments": 4090,
+        "stock_sha256": "fa43239bcee7b97ca62f007cc68487560a39e19f74f3dde7486db3f98df8e471",
+        "result_sha256": "f9e94bd4698300db5c513c049b632c235a9fa31668e8a90533f4d2b25818bf88"
+      },
+      {
+        "physical_unit": 25,
+        "chip_offset_hex": "0x00320000",
+        "eg_offset_hex": "0x001c0000",
+        "va_start_hex": "0x40320000",
+        "changed_bytes": 4,
+        "record_fragments": 1,
+        "stock_sha256": "65722ad1f4dee6c1074471259ce911e5530d774ba0babf5d06cc1220d1c7ee0b",
+        "result_sha256": "34648c7e05492134d683507848f5cb6aa22e146e7616533e55300e6b20b7a4ff"
+      }
+    ]
+  },
+  "verification": {
+    "scope": "Offline generation, schema validation, upstream verify_gate, and byte-level replay on local Z6III C2.01 stock MAIN",
+    "upstream_verify_gate": {
+      "program": "z63patch/verify_gate.py",
+      "mode": "pinned=False (independent safety/structural/stack-bound/ABI/relocation verifier)",
+      "status": "PASS",
+      "accepted": true,
+      "changed_runs": 16198,
+      "changed_bytes": 152636,
+      "pinned_check_status": "FAIL (expected under Apple clang-2100.1.1.101 vs upstream reference clang-2100.3.34.2)"
+    },
+    "mksappatch_check": {
+      "status": "PASS",
+      "records_verified": 16198,
+      "literal_bytes": 152636,
+      "source_equal_literal_bytes": 0,
+      "adjacent_record_pairs": 0,
+      "expected_region_sha256": "7e17723dbd725f56d8bb646ba1371a2ebb29ff9897c0277947136f2b0f636410"
+    },
+    "independent_wire_replay": {
+      "status": "PASS",
+      "header_fields_verified": true,
+      "body_sha256_verified": true,
+      "record_count_verified": 16198,
+      "record_preimage_crc32_verified": 16198,
+      "record_replacement_crc32_verified": 16198,
+      "all_records_inside_upstream_declared_edits": true,
+      "stock_installed_eg_sha256": "236bbd874e0942fd91fb54a99af456f4ebcc0fd966af930753c43efd1839fe87",
+      "replayed_installed_eg_sha256": "7e17723dbd725f56d8bb646ba1371a2ebb29ff9897c0277947136f2b0f636410",
+      "expected_built_eg_sha256": "7e17723dbd725f56d8bb646ba1371a2ebb29ff9897c0277947136f2b0f636410",
+      "differing_bytes_against_built_main": 0
+    },
+    "on_device_test_performed": false,
+    "payload_compatibility": "Current sappOS-z9-zflashcore payload/patch_regions.c pins Z6III to stock C2.00 (firmware=0x00020000, stock EG sha256 17839bc1...). Gate 0 will refuse this C2.01 (firmware=0x00020001) package with PATCH_TARGET (detail=3) until a Z6III C2.01 catalog row (firmware=0x00020001, base=0x160000, length=88830365, unit=0x20000, stock sha256 236bbd874e0942fd91fb54a99af456f4ebcc0fd966af930753c43efd1839fe87) is added to the Z6III ZFlashCore build."
+  }
+}
