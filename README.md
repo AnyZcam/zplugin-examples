@@ -21,8 +21,8 @@ checks this before anything is written.
 | File | Camera | Firmware | Source |
 |---|---|---|---|
 | [zr-fenestra-c110.zplugin](plugins/zr-fenestra-c110.zplugin) | ZR | C 1.10 | [Fenestra](https://github.com/WonderLantern/Fenestra) |
-| [zf-fenestra-c301.zplugin](plugins/zf-fenestra-c301.zplugin) | Zf | C 3.01 (card in slot 1) | [Fenestra](https://github.com/WonderLantern/Fenestra) |
-| [zf-fenestra-c301-slot2.zplugin](plugins/zf-fenestra-c301-slot2.zplugin) | Zf | C 3.01 (card in slot 2) | [Fenestra](https://github.com/WonderLantern/Fenestra) |
+| [zf-fenestra-c301.zplugin](plugins/zf-fenestra-c301.zplugin) | Zf | C 3.01 (card in slot 1) | [Fenestra v0.x](https://github.com/WonderLantern/Fenestra) |
+| [zf-fenestra-c301-slot2.zplugin](plugins/zf-fenestra-c301-slot2.zplugin) | Zf | C 3.01 (card in slot 2) | [Fenestra v0.x](https://github.com/WonderLantern/Fenestra) |
 | [zf-fenestra-c301-loader.zplugin](plugins/zf-fenestra-c301-loader.zplugin) | Zf | C 3.01 (slot 1, full-size SD) | [Fenestra v1.0](https://github.com/ZacharyHu0/Fenestra/tree/v1.0.0-zf-c301) |
 | [z6iii-nloader-c200.zplugin](plugins/z6iii-nloader-c200.zplugin) | Z6III | C 2.00 | [NLoader](https://github.com/ShiSheng233/NLoader) |
 | [z6iii-z63patch-c201.zplugin](plugins/z6iii-z63patch-c201.zplugin) | Z6III | C 2.01 | [z63patch](https://github.com/RdWing/z63patch) |
